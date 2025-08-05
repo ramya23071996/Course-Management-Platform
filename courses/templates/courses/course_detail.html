@@ -1,0 +1,23 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>{{ course.title }}</h2>
+<p>{{ course.description }}</p>
+
+<h4>Lessons</h4>
+<ul>
+  {% for lesson in course.lessons.all %}
+    <li>{{ lesson.title }}</li>
+  {% empty %}
+    <li>No lessons yet.</li>
+  {% endfor %}
+</ul>
+
+<h4>Teachers</h4>
+<ul>
+  {% for teacher in course.teachers.all %}
+    <li>{{ teacher.name }}</li>
+  {% empty %}
+    <li>No teachers assigned.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
